@@ -1,0 +1,26 @@
+# Original exports from each platform (not uploaded: they may contain personal data)
+data/raw/**
+!data/raw/*/
+!data/raw/**/.gitkeep
+
+# Secrets and personal settings
+.env
+.env.*
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Power BI (local files of the .pbip format)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Operating system
+Thumbs.db
+desktop.ini
+.DS_Store
