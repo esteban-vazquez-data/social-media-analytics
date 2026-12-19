@@ -1,43 +1,33 @@
-# 📊 Social Media Analytics: TikTok, Instagram & Facebook
+# 📊 Social Media Analytics: Instagram
 
-> ✅ **Version 1** (data from 18 Nov to 18 Dec 2026). Next: SQL, Power BI and AI-based topic classification.
+> ✅ **Version 1: Instagram** (reels published from 18 Nov to 18 Dec 2026). Next: TikTok and Facebook in the same analysis, then SQL and Power BI.
 
-Analysis of the performance of my AI-generated videos across **TikTok, Instagram and Facebook**, built from each platform's own analytics exports. The goal is to find out which content, platform and posting time work best.
+Analysis of the performance of the AI-animated cat videos of my channel **Michi Reptiliano** on Instagram, built from Meta Business Suite's own analytics exports. The goal is to find out which content, reel length and posting time bring the most views and followers, and who is watching.
 
 ---
 
 ## ❓ Business Questions
 
-1. Which platform brings the most views and engagement?
-2. Which topics and formats perform best?
-3. What is the best day and time to post?
-4. How does the same video perform on each platform?
-5. How are views and followers growing over time?
+1. How many views and new followers do my reels bring, and how many followers per 1,000 views?
+2. Which reels and content lines perform best?
+3. Does the length of a reel matter?
+4. What is the best day and time to post?
+5. Who follows me (gender, age, cities and countries)?
 
 ## 🛠️ Tools
 
-- **Python** (Pandas, NumPy, Matplotlib): cleaning, merging and analysis
+- **Python** (Pandas): cleaning, joining and classifying the data
 - **Claude** (Data artifact): interactive dashboard
 - **Claude Code**: project setup and analysis support
 
 ## 🔄 Process
 
-1. **Extract:** export analytics from TikTok Studio and Meta Business Suite (CSV / Excel).
-2. **Clean & merge:** `src/merge_data.py` standardizes the three exports into one table, and `src/parse_audience.py` turns the Instagram audience export (shares of followers by country, city, age and gender) into its own table.
-3. **Classify:** `src/classify_reels.py` gives each Instagram reel its content line, series, narrator and length by joining it with my own video list (by the start of the caption, then by most of its first 12 words appearing in the script opening or the social media text, then by length and a shared word); keyword rules cover the rest, and reels no rule fits are listed for review in `data/manual/reel_corrections.csv`.
-4. **Analyze:** `src/analyze.py` answers the five questions and saves one table per question in `data/processed/summary/`.
-5. **Visualize:** `src/export_dashboard_data.py` prepares the data for an interactive dashboard built as a Claude Data artifact.
+1. **Extract:** export the content and audience analytics from Meta Business Suite (CSV / Excel).
+2. **Clean:** `src/merge_data.py` standardizes the exports into one table with a common schema (it already reads TikTok and Facebook exports too, for the next version), and `src/parse_audience.py` turns the Instagram audience export (shares of followers by country, city, age and gender) into its own table.
+3. **Classify:** `src/classify_reels.py` gives each reel its content line, series, narrator and length by joining it with my own video list (by the start of the caption, then by most of its first 12 words appearing in the script opening or the social media text, then by length and a shared word); keyword rules cover the rest, and reels no rule fits are listed for review in `data/manual/reel_corrections.csv`.
+4. **Visualize:** `src/export_dashboard_data.py` prepares the data for an interactive dashboard built as a Claude Data artifact.
 
-## 📈 Dashboards
-
-### All three networks
-
-- 🇺🇸 [English version](https://claude.ai/artifact/A4pkznAtw4J2xvZf96qW6s)
-- 🇲🇽 [Spanish version](https://claude.ai/artifact/JpUAGCHStwzEjdGJkVKAcu)
-
-**Michi Reptiliano content creator analytics**: KPI cards with mini trend lines (TikTok compared with the previous 30 days), key takeaways, every network side by side, TikTok views and profile views per day, results by series, best day and time to post, a searchable and sortable table of every video, and the top TikTok videos on every platform.
-
-### Instagram only
+## 📈 Dashboard
 
 - 🇺🇸 [English version](https://claude.ai/artifact/CS8TYW95mSUWxM9Fhdrywf)
 - 🇲🇽 [Spanish version](https://claude.ai/artifact/A7vL1GVDom25ytpcL59V6s)
@@ -46,15 +36,16 @@ Analysis of the performance of my AI-generated videos across **TikTok, Instagram
 
 ## 💡 Key Insights
 
-*Period: 18 Nov to 18 Dec 2026 (videos only; photos and stories left out).*
+*Period: reels published from 18 Nov to 18 Dec 2026 (photos and stories left out).*
 
-1. **TikTok and Instagram drive the reach; Facebook barely counts.** TikTok drew 1,573,338 views, Instagram 1,290,075 and Facebook 60,917. The same video gets a median of 9.2 times more views on Instagram than on Facebook (194 videos posted on both).
-2. **The "Who is...?" artist profiles (Rocola) are the strongest line.** On Instagram its 45 reels get a median of 3,222 views, against 1,662 for all reels, and brought 2,462 of the 3,236 new followers (76%).
-3. **Weekends work best.** Reels posted on Saturday (2,016) and Sunday (2,040) get the most median views; Thursday gets the fewest (1,207). The time of day makes little difference, so there is no clear best hour yet.
-4. **A hit travels across platforms, except Facebook.** The top 9 TikTok videos also did well on Instagram (up to 193,015 views for "Who is Doony Graff?"), but none passed 855 views on Facebook.
-5. **TikTok took off in December.** Daily views went from about 12,000 in late November to a peak of 192,074 on 8 December. All 9 of the top TikTok videos belong to the "Who is...?" series.
+1. **209 reels drew 1,290,075 views and 3,236 new followers.** A typical reel (the median) gets 1,662 views, and the account gains 2.5 followers for every 1,000 views.
+2. **The "Who is...?" artist profiles (Rocola) are the strongest line.** All 10 most viewed reels belong to it, led by "Who is Doony Graff?" with 193,015 views. Its 45 reels get a median of 3,222 views and brought 2,462 of the 3,236 new followers (76%).
+3. **Shorter reels work better.** Reels under 2:15 (89 reels) get a median of 1,842 views and 3.5 followers per 1,000 views; from 2:45 to 2:59 (30 reels) it drops to 1,408 views and 1.5; and 3:00 or more (9 reels) to 397 views and 0.4.
+4. **Weekends work best.** Reels posted on Sunday (2,040) and Saturday (2,016) get the most median views; Thursday gets the fewest (1,207). The time of day makes little difference (medians from 1,437 to 1,897), so there is no clear best hour yet.
+5. **Growth came in December.** Reels published in December brought 2,447 new followers, against 789 from November, with about the same number of reels (102 and 107). The best day was 2 December, with 589 new followers.
+6. **The audience is mostly young men in Mexico.** 75.3% of followers are men, 42.0% are 25 to 34 years old, 86.5% live in Mexico and 12.5% in Mexico City.
 
-**Limits:** one month of data; TikTok only exports per-video data for its top 9 videos and without the posting hour; views are totals since each post was published, so older posts have had more time to add views.
+**Limits:** one month of data; views are totals since each reel was published, so older reels have had more time to add views; 2 reels still have no content line.
 
 ## 📁 Project Structure
 
@@ -62,9 +53,10 @@ Analysis of the performance of my AI-generated videos across **TikTok, Instagram
 social-media-analytics/
 ├── data/
 │   ├── raw/          # original exports (not uploaded)
-│   └── processed/    # unified tables, summary/ (one per question) and dashboard/ (JSON)
+│   ├── manual/       # my manual content-line corrections
+│   └── processed/    # reel classification, audience table and dashboard/ (JSON)
 ├── notebooks/        # exploratory analysis
-├── src/              # merge, analysis and dashboard export scripts
+├── src/              # cleaning, classification and dashboard export scripts
 └── images/           # charts and screenshots
 ```
 
@@ -77,7 +69,6 @@ python -m pip install -r requirements.txt
 python src/merge_data.py
 python src/parse_audience.py
 python src/classify_reels.py
-python src/analyze.py
 python src/export_dashboard_data.py
 ```
 

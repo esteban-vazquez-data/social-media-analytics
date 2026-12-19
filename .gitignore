@@ -24,3 +24,12 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Multi-platform analysis (TikTok, Facebook and Instagram together): kept on
+# my computer until it is ready. Delete this block to publish it.
+src/analyze.py
+data/processed/posts.csv
+data/processed/tiktok_daily.csv
+data/processed/summary/
+data/processed/dashboard/posts.json
+data/processed/dashboard/tiktok_daily.json
